@@ -33,6 +33,17 @@ pub fn core_main() -> Option<Vec<String>> {
         return None;
     }
     crate::load_custom_client();
+    // --- project custom-client defaults (unattended access build) ---
+    // Change "LabRemote" to your chosen app name (NOT "RustDesk").
+    // A non-default name flips is_custom_client() -> true, which ungates hide-CM.
+    *hbb_common::config::APP_NAME.write().unwrap() = "LabRemote".to_owned();
+    {
+        let mut ds = hbb_common::config::DEFAULT_SETTINGS.write().unwrap();
+        ds.insert("approve-mode".to_owned(), "password".to_owned());
+        ds.insert("verification-method".to_owned(), "use-permanent-password".to_owned());
+        ds.insert("allow-hide-cm".to_owned(), "Y".to_owned());
+    }
+    // ---------------------------------------------------------------
     #[cfg(windows)]
     if !crate::platform::windows::bootstrap() {
         // return None to terminate the process
