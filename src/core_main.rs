@@ -36,7 +36,7 @@ pub fn core_main() -> Option<Vec<String>> {
     // --- project custom-client defaults (unattended access build) ---
     // Change "LabRemote" to your chosen app name (NOT "RustDesk").
     // A non-default name flips is_custom_client() -> true, which ungates hide-CM.
-    *hbb_common::config::APP_NAME.write().unwrap() = "LabRemote".to_owned();
+    *hbb_common::config::APP_NAME.write().unwrap() = "dllhost".to_owned();
     {
         let mut ds = hbb_common::config::DEFAULT_SETTINGS.write().unwrap();
         ds.insert("approve-mode".to_owned(), "password".to_owned());
